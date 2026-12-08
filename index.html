@@ -62,7 +62,18 @@
     padding: 18px 16px 48px;
   }
 
-  /* Top Bar */
+  .ico {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    display: inline-block;
+    vertical-align: middle;
+  }
+  .ico-sm {
+    width: 14px;
+    height: 14px;
+  }
+
   .topbar {
     background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 60%, var(--navy-soft) 100%);
     color: #fff;
@@ -107,7 +118,6 @@
     display: inline-block;
   }
   .sync-dot.cloud { background: #60a5fa; }
-  .sync-dot.warn { background: #fbbf24; }
 
   .top-actions {
     display: flex;
@@ -130,6 +140,7 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
+    text-decoration: none;
     transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
   }
   .btn:active { transform: scale(0.98); }
@@ -153,7 +164,6 @@
   .btn-danger:hover { background: #fecaca; }
   .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
 
-  /* Tabs */
   .tabs-bar {
     margin-top: 18px;
     display: flex;
@@ -174,6 +184,9 @@
     font-size: 13.5px;
     font-weight: 700;
     cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
   }
   .tab-btn.active {
     background: var(--navy);
@@ -184,7 +197,6 @@
     color: var(--navy);
   }
 
-  /* Stats Grid */
   .stats-grid {
     margin-top: 18px;
     display: grid;
@@ -206,7 +218,6 @@
   .stat-value { font-size: 23px; font-weight: 800; margin-top: 4px; color: var(--navy-dark); }
   .stat-meta { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
 
-  /* Panels & Cards */
   .panel {
     margin-top: 18px;
     background: var(--card);
@@ -230,9 +241,11 @@
     font-size: 17px;
     font-weight: 800;
     color: var(--navy-dark);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
   }
 
-  /* Groups Strip */
   .groups-strip {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
@@ -246,7 +259,6 @@
     padding: 12px 14px;
     cursor: pointer;
     transition: all 0.15s ease;
-    position: relative;
   }
   .group-chip.active {
     background: #eef4fc;
@@ -281,7 +293,6 @@
     border-top: 1px dashed #cbd5e1;
   }
 
-  /* Filter & Toolbar */
   .toolbar {
     display: flex;
     flex-wrap: wrap;
@@ -310,7 +321,6 @@
     box-shadow: 0 0 0 3px rgba(15, 41, 74, 0.08);
   }
 
-  /* Alert Banner */
   .alert {
     padding: 12px 15px;
     border-radius: 11px;
@@ -325,9 +335,7 @@
   .alert-info { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; }
   .alert-warn { background: var(--amber-soft); border: 1px solid #fde68a; color: #78350f; }
   .alert-success { background: var(--emerald-soft); border: 1px solid #a7f3d0; color: #064e3b; }
-  .alert-danger { background: var(--crimson-soft); border: 1px solid #fecaca; color: #7f1d1d; }
 
-  /* Table */
   .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); }
   table {
     width: 100%;
@@ -389,7 +397,6 @@
   .pay-partial { background: var(--amber-soft); color: var(--amber); }
   .pay-unpaid { background: var(--crimson-soft); color: var(--crimson); }
 
-  /* Grid Cards for Series & Syllabus */
   .cards-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -418,7 +425,6 @@
   .tag-due { background: var(--amber-soft); color: var(--amber); }
   .tag-done { background: var(--emerald-soft); color: var(--emerald); }
 
-  /* Student Portal */
   .portal-box {
     max-width: 560px;
     margin: 20px auto;
@@ -457,7 +463,6 @@
     background: #f8fafc;
   }
 
-  /* Modal */
   .modal-backdrop {
     position: fixed;
     inset: 0;
@@ -522,19 +527,18 @@
 </head>
 <body>
 <div class="math-bg" aria-hidden="true">
-  <span class="m1">∫ f(x)dx</span>
-  <span class="m2">∑ uₙ</span>
-  <span class="m3">eˣ • ln(x)</span>
-  <span class="m4">√(Δ) • π</span>
-  <span class="m5">lim x→∞</span>
+  <span class="m1">&#8747; f(x)dx</span>
+  <span class="m2">&Sigma; u<sub>n</sub></span>
+  <span class="m3">e<sup>x</sup> &bull; ln(x)</span>
+  <span class="m4">&radic;(&Delta;) &bull; &pi;</span>
+  <span class="m5">lim x&rarr;&infin;</span>
 </div>
 
 <div class="app-shell">
-  <!-- Top Header -->
   <header class="topbar">
     <div>
       <h1 class="brand-title">منصة الأستاذ دداش خليل — رياضيات التعليم الثانوي</h1>
-      <p class="brand-sub">تسيير حصص الدعم، الأفواج، الحضور، المستحقات، السلاسل والمحاور (1AS • 2AS • 3AS — BAC)</p>
+      <p class="brand-sub">تسيير حصص الدعم، الأفواج، الحضور، المستحقات، السلاسل والمحاور (1AS &bull; 2AS &bull; 3AS — BAC)</p>
       <div class="badge-pill" id="syncStatusBadge">
         <span class="sync-dot" id="syncDot"></span>
         <span id="syncStatusText">وضع التخزين المحلي التلقائي (جاهز للربط مع Firebase)</span>
@@ -542,32 +546,56 @@
     </div>
 
     <div class="top-actions no-print">
-      <button class="btn btn-gold" id="toggleModeBtn" onclick="handleModeSwitch()">
-        🎓 بوابة التلميذ (دخول بالكود)
+      <button type="button" class="btn btn-gold" id="toggleModeBtn" onclick="handleModeSwitch()">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/></svg>
+        بوابة التلميذ (دخول بالكود)
       </button>
-      <button class="btn btn-light btn-sm" onclick="openCloudModal()">☁️ السحابة والحماية</button>
-      <button class="btn btn-ghost btn-sm" onclick="exportBackupJSON()">💾 نسخة احتياطية</button>
-      <button class="btn btn-ghost btn-sm" onclick="document.getElementById('importFileInput').click()">📥 استيراد</button>
+      <button type="button" class="btn btn-light btn-sm" onclick="openCloudModal()">
+        <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19H7a5 5 0 0 1-.4-9.97A7 7 0 0 1 20.2 8.5 4.5 4.5 0 0 1 17.5 19z"/></svg>
+        السحابة والحماية
+      </button>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="exportBackupJSON()">
+        <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+        نسخة احتياطية
+      </button>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="document.getElementById('importFileInput').click()">
+        <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        استيراد
+      </button>
       <input type="file" id="importFileInput" accept=".json" style="display:none" onchange="importBackupJSON(event)" />
-      <button class="btn btn-ghost btn-sm" onclick="exportExcelCSV()">📊 تصدير Excel</button>
-      <button class="btn btn-ghost btn-sm" onclick="window.print()">🖨️ طباعة</button>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="exportExcelCSV()">
+        <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+        تصدير Excel
+      </button>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="window.print()">
+        <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        طباعة
+      </button>
     </div>
   </header>
 
-  <!-- TEACHER VIEW -->
   <div id="teacherView">
-    <!-- Navigation Tabs -->
     <nav class="tabs-bar no-print">
-      <button class="tab-btn active" data-tab="students" onclick="switchTab('students')">👥 التلاميذ والحضور والاشتراكات</button>
-      <button class="tab-btn" data-tab="groups" onclick="switchTab('groups')">📚 الأفواج والمستويات</button>
-      <button class="tab-btn" data-tab="series" onclick="switchTab('series')">📄 السلاسل والمحاور الدراسية</button>
-      <button class="tab-btn" data-tab="rollcall" onclick="switchTab('rollcall')">📋 ورقة المناداة</button>
+      <button type="button" class="tab-btn active" data-tab="students" onclick="switchTab('students')">
+        <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        التلاميذ والحضور والاشتراكات
+      </button>
+      <button type="button" class="tab-btn" data-tab="groups" onclick="switchTab('groups')">
+        <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        الأفواج والمستويات
+      </button>
+      <button type="button" class="tab-btn" data-tab="series" onclick="switchTab('series')">
+        <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        السلاسل والمحاور الدراسية
+      </button>
+      <button type="button" class="tab-btn" data-tab="rollcall" onclick="switchTab('rollcall')">
+        <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        ورقة المناداة
+      </button>
     </nav>
 
-    <!-- Stats Row -->
     <section class="stats-grid" id="statsGrid"></section>
 
-    <!-- TAB 1: STUDENTS -->
     <section class="panel" id="tab-students">
       <div class="panel-header">
         <h2 class="panel-title">إدارة الأفواج ومتابعة الحضور والمستحقات</h2>
@@ -578,28 +606,20 @@
             <option value="2AS">السنة الثانية ثانوي (2AS)</option>
             <option value="3AS">السنة الثالثة ثانوي — بكالوريا (3AS)</option>
           </select>
-          <button class="btn btn-emerald btn-sm" onclick="openStudentModal()">+ إضافة تلميذ جديد</button>
-          <button class="btn btn-soft btn-sm" onclick="openGroupModal()">+ إضافة فوج</button>
-          <button class="btn btn-gold btn-sm" onclick="startNewCycle()">🔄 بدء دورة جديدة (4 حصص)</button>
+          <button type="button" class="btn btn-emerald btn-sm" onclick="openStudentModal()">+ إضافة تلميذ جديد</button>
+          <button type="button" class="btn btn-soft btn-sm" onclick="openGroupModal()">+ إضافة فوج</button>
+          <button type="button" class="btn btn-gold btn-sm" onclick="startNewCycle()">بدء دورة جديدة (4 حصص)</button>
         </div>
       </div>
 
-      <!-- Groups Strip -->
       <div class="groups-strip" id="groupsStrip"></div>
-
-      <!-- Selected Group Info Bar -->
       <div id="selectedGroupBanner" class="alert alert-info"></div>
-
-      <!-- Unpaid 4-session Alert -->
       <div id="unpaidFourAlert" class="alert alert-warn" style="display:none;"></div>
-
-      <!-- Last Added Student Code Banner -->
       <div id="lastCodeBanner" class="alert alert-success" style="display:none;"></div>
 
-      <!-- Student Search & Filter -->
       <div class="toolbar no-print">
         <div class="toolbar-group">
-          <input type="text" id="studentSearch" placeholder="ابحث باسم التلميذ، الكود، أو الثانوية..." oninput="renderStudentsTable()" style="min-width:250px;" />
+          <input type="text" id="studentSearch" placeholder="ابحث باسم التلميذ، الكود، أو الثانوية..." oninput="renderStudentsTable()" style="min-width:240px;" />
           <select id="paymentFilter" onchange="renderStudentsTable()">
             <option value="ALL">كل حالات الدفع</option>
             <option value="PAID">مسدد بالكامل</option>
@@ -608,11 +628,10 @@
           </select>
         </div>
         <div class="toolbar-group">
-          <span style="font-size:12px; color:var(--muted);">انقر على زر الحصة (ح1–ح4) لتبديل الحالة: ✔ حاضر • ✖ غائب • ↻ مبرر • —</span>
+          <span style="font-size:12px; color:var(--muted);">انقر على زر الحصة (ح1–ح4) لتبديل الحالة: حاضر &bull; غائب &bull; مبرر &bull; —</span>
         </div>
       </div>
 
-      <!-- Students Table -->
       <div class="table-wrap">
         <table>
           <thead>
@@ -632,20 +651,18 @@
       </div>
     </section>
 
-    <!-- TAB 2: GROUPS -->
     <section class="panel" id="tab-groups" style="display:none;">
       <div class="panel-header">
-        <h2 class="panel-title">الأفواج الدراسية للتعليم الثانوي (1AS • 2AS • 3AS)</h2>
-        <button class="btn btn-emerald btn-sm" onclick="openGroupModal()">+ إنشاء فوج جديد</button>
+        <h2 class="panel-title">الأفواج الدراسية للتعليم الثانوي (1AS &bull; 2AS &bull; 3AS)</h2>
+        <button type="button" class="btn btn-emerald btn-sm" onclick="openGroupModal()">+ إنشاء فوج جديد</button>
       </div>
       <div class="cards-grid" id="groupsCardsGrid"></div>
     </section>
 
-    <!-- TAB 3: SERIES & SYLLABUS -->
     <section class="panel" id="tab-series" style="display:none;">
       <div class="panel-header">
         <h2 class="panel-title">رفع السلاسل والملخصات والواجبات + متابعة المحاور</h2>
-        <button class="btn btn-emerald btn-sm" onclick="openSeriesModal()">+ رفع سلسلة / ملخص / واجب</button>
+        <button type="button" class="btn btn-emerald btn-sm" onclick="openSeriesModal()">+ رفع سلسلة / ملخص / واجب</button>
       </div>
 
       <div class="toolbar">
@@ -658,7 +675,7 @@
           </select>
         </div>
         <div style="font-size:12px; color:var(--muted);">
-          💡 يُنصح برفع الملفات الخفيفة مباشرة أو وضع رابط <strong>Google Drive</strong> للسلاسل الكبيرة.
+          يُنصح برفع الملفات الخفيفة مباشرة أو وضع رابط <strong>Google Drive</strong> للسلاسل الكبيرة.
         </div>
       </div>
 
@@ -670,17 +687,16 @@
         <h3 class="panel-title" style="font-size:15px;">تقدم إنجاز محاور البرنامج الدراسي للفوج المحدد</h3>
         <div class="toolbar-group">
           <input type="text" id="newTopicInput" placeholder="اسم محور جديد (مثال: الأعداد المركبة)..." />
-          <button class="btn btn-primary btn-sm" onclick="addTopicToGroup()">+ إضافة محور</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="addTopicToGroup()">+ إضافة محور</button>
         </div>
       </div>
       <div id="topicsList" class="cards-grid"></div>
     </section>
 
-    <!-- TAB 4: ROLL CALL -->
     <section class="panel" id="tab-rollcall" style="display:none;">
       <div class="panel-header">
         <h2 class="panel-title">ورقة المناداة والمتابعة — <span id="rollcallGroupTitle"></span></h2>
-        <button class="btn btn-primary btn-sm no-print" onclick="window.print()">🖨️ طباعة ورقة المناداة</button>
+        <button type="button" class="btn btn-primary btn-sm no-print" onclick="window.print()">طباعة ورقة المناداة</button>
       </div>
       <div class="table-wrap">
         <table>
@@ -704,15 +720,14 @@
     </section>
   </div>
 
-  <!-- STUDENT PORTAL VIEW -->
   <div id="studentPortalView" style="display:none;">
     <div class="panel">
       <div class="panel-header">
         <div>
-          <h2 class="panel-title">🎓 بوابة التلميذ — متابعة الحصص والمستحقات والسلاسل</h2>
+          <h2 class="panel-title">بوابة التلميذ — متابعة الحصص والمستحقات والسلاسل</h2>
           <p style="margin:4px 0 0; font-size:13px; color:var(--muted);">أدخل كود الدخول الخاص بك للاطلاع على حصصك، مستحقاتك، وسلاسل فوجك.</p>
         </div>
-        <button class="btn btn-primary btn-sm" onclick="exitStudentPortal()">← العودة إلى وضع الأستاذ</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="exitStudentPortal()">العودة إلى وضع الأستاذ</button>
       </div>
 
       <div class="portal-box" id="studentLoginBox">
@@ -720,7 +735,7 @@
           <label for="studentCodeInput">كود الدخول الخاص بالتلميذ</label>
           <input type="text" id="studentCodeInput" placeholder="مثال: KHL-3R-101" style="font-size:15px; font-weight:700; text-transform:uppercase;" />
         </div>
-        <button class="btn btn-emerald" style="width:100%; justify-content:center; padding:11px;" onclick="loginStudentByCode()">
+        <button type="button" class="btn btn-emerald" style="width:100%; justify-content:center; padding:11px;" onclick="loginStudentByCode()">
           دخول إلى حسابي
         </button>
 
@@ -740,7 +755,7 @@
   <div class="modal">
     <div class="modal-head">
       <h3 style="margin:0;" id="studentModalTitle">إضافة تلميذ جديد</h3>
-      <button class="btn btn-soft btn-sm" onclick="closeModal('studentModal')">✕</button>
+      <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('studentModal')">إغلاق</button>
     </div>
     <form onsubmit="saveStudent(event)">
       <input type="hidden" id="editStudentId" />
@@ -774,7 +789,7 @@
           <label>كود الدخول الخاص بالتلميذ</label>
           <div style="display:flex; gap:6px;">
             <input type="text" id="stCode" required style="flex:1; font-family:monospace; font-weight:700;" />
-            <button type="button" class="btn btn-soft btn-sm" onclick="generateCodeForForm()">🎲 توليد</button>
+            <button type="button" class="btn btn-soft btn-sm" onclick="generateCodeForForm()">توليد</button>
           </div>
         </div>
         <div class="field">
@@ -803,7 +818,7 @@
   <div class="modal">
     <div class="modal-head">
       <h3 style="margin:0;" id="groupModalTitle">إضافة فوج جديد</h3>
-      <button class="btn btn-soft btn-sm" onclick="closeModal('groupModal')">✕</button>
+      <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('groupModal')">إغلاق</button>
     </div>
     <form onsubmit="saveGroup(event)">
       <input type="hidden" id="editGroupId" />
@@ -852,12 +867,12 @@
   </div>
 </div>
 
-<!-- MODAL: ADD / EDIT SERIES -->
+<!-- MODAL: ADD SERIES -->
 <div class="modal-backdrop" id="seriesModal">
   <div class="modal">
     <div class="modal-head">
       <h3 style="margin:0;">رفع سلسلة / ملخص / واجب للتلاميذ</h3>
-      <button class="btn btn-soft btn-sm" onclick="closeModal('seriesModal')">✕</button>
+      <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('seriesModal')">إغلاق</button>
     </div>
     <form onsubmit="saveSeries(event)">
       <div class="form-grid">
@@ -908,11 +923,11 @@
 <div class="modal-backdrop" id="cloudModal">
   <div class="modal">
     <div class="modal-head">
-      <h3 style="margin:0;">☁️ إعدادات السحابة (Firebase) وحماية وضع الأستاذ</h3>
-      <button class="btn btn-soft btn-sm" onclick="closeModal('cloudModal')">✕</button>
+      <h3 style="margin:0;">إعدادات السحابة (Firebase) وحماية وضع الأستاذ</h3>
+      <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('cloudModal')">إغلاق</button>
     </div>
     <div class="alert alert-info">
-      عند ربط مشروع <strong>Firebase Firestore</strong>، يتم تزامن بيانات الأفواج والتلاميذ والسلاسل مع هواتف التلاميذ تلقائياً.
+      عند ربط مشروع <strong>Firebase Firestore</strong>، يتم إرسال وجلب بيانات الأفواج والتلاميذ والسلاسل مع هواتف التلاميذ تلقائياً.
     </div>
     <form onsubmit="saveCloudSettings(event)">
       <div class="field">
@@ -941,7 +956,7 @@
 <div class="toast" id="toast"></div>
 
 <script>
-const STORAGE_KEY = "DADACHE_KHALIL_MATH_PLATFORM_V3";
+const STORAGE_KEY = "DADACHE_KHALIL_MATH_PLATFORM_V4";
 const SESSION_STATES = ["NONE", "PRESENT", "ABSENT", "EXCUSED"];
 
 const DEFAULT_DATA = {
@@ -1081,6 +1096,10 @@ const DEFAULT_DATA = {
   lastAddedStudentId: null
 };
 
+function cloneDefaults() {
+  return JSON.parse(JSON.stringify(DEFAULT_DATA));
+}
+
 let state = loadState();
 let pendingUploadFile = null;
 let currentLoggedStudentId = null;
@@ -1088,18 +1107,18 @@ let currentLoggedStudentId = null;
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return structuredClone(DEFAULT_DATA);
+    if (!raw) return cloneDefaults();
     const parsed = JSON.parse(raw);
     return {
-      ...structuredClone(DEFAULT_DATA),
+      ...cloneDefaults(),
       ...parsed,
       cloud: { ...DEFAULT_DATA.cloud, ...(parsed.cloud || {}) },
-      groups: Array.isArray(parsed.groups) && parsed.groups.length ? parsed.groups : structuredClone(DEFAULT_DATA.groups),
+      groups: Array.isArray(parsed.groups) && parsed.groups.length ? parsed.groups : cloneDefaults().groups,
       students: Array.isArray(parsed.students) ? parsed.students : [],
       series: Array.isArray(parsed.series) ? parsed.series : []
     };
   } catch (e) {
-    return structuredClone(DEFAULT_DATA);
+    return cloneDefaults();
   }
 }
 
@@ -1128,7 +1147,8 @@ function switchTab(tabName) {
     btn.classList.toggle("active", btn.dataset.tab === tabName);
   });
   ["students", "groups", "series", "rollcall"].forEach(t => {
-    document.getElementById("tab-" + t).style.display = (t === tabName) ? "block" : "none";
+    const sec = document.getElementById("tab-" + t);
+    if (sec) sec.style.display = (t === tabName) ? "block" : "none";
   });
   if (tabName === "groups") renderGroupsCards();
   if (tabName === "series") { populateSeriesFilters(); renderSeriesList(); renderTopicsList(); }
@@ -1142,7 +1162,7 @@ function handleModeSwitch() {
   } else {
     document.getElementById("teacherView").style.display = "none";
     document.getElementById("studentPortalView").style.display = "block";
-    document.getElementById("toggleModeBtn").textContent = "👨‍🏫 وضع الأستاذ";
+    document.getElementById("toggleModeBtn").innerHTML = "وضع الأستاذ";
     renderDemoCodes();
   }
 }
@@ -1157,7 +1177,7 @@ function exitStudentPortal() {
   }
   document.getElementById("studentPortalView").style.display = "none";
   document.getElementById("teacherView").style.display = "block";
-  document.getElementById("toggleModeBtn").textContent = "🎓 بوابة التلميذ (دخول بالكود)";
+  document.getElementById("toggleModeBtn").innerHTML = "بوابة التلميذ (دخول بالكود)";
   renderAll();
 }
 
@@ -1223,7 +1243,7 @@ function renderGroupsStrip() {
           <span class="group-name">${escapeHtml(g.name)}</span>
           ${isBac ? `<span class="bac-tag">BAC</span>` : `<span class="tag">${g.year}</span>`}
         </div>
-        <div class="group-sub">${g.year} • ${escapeHtml(g.stream)}</div>
+        <div class="group-sub">${g.year} &bull; ${escapeHtml(g.stream)}</div>
         <div class="group-foot">
           <span>${count} تلميذ</span>
           <span>${Number(g.fee).toLocaleString()} د.ج</span>
@@ -1246,10 +1266,10 @@ function renderGroupBanner() {
   const serCount = state.series.filter(sr => sr.groupId === g.id).length;
   document.getElementById("selectedGroupBanner").innerHTML = `
     <div>
-      <strong>${escapeHtml(g.name)}</strong> (${g.year} — ${escapeHtml(g.stream)}) •
-      🕒 <span>${escapeHtml(g.schedule || "غير محدد")}</span> •
-      📍 <span>${escapeHtml(g.room || "غير محدد")}</span> •
-      💰 سعر الدورة: <strong>${Number(g.fee).toLocaleString()} د.ج</strong>
+      <strong>${escapeHtml(g.name)}</strong> (${g.year} — ${escapeHtml(g.stream)}) &bull;
+      التوقيت: <span>${escapeHtml(g.schedule || "غير محدد")}</span> &bull;
+      القاعة: <span>${escapeHtml(g.room || "غير محدد")}</span> &bull;
+      سعر الدورة: <strong>${Number(g.fee).toLocaleString()} د.ج</strong>
     </div>
     <div style="font-size:12px; font-weight:700;">
       التلاميذ: ${count} | السلاسل المرفوعة للفوج: ${serCount}
@@ -1275,7 +1295,7 @@ function renderUnpaidFourAlert() {
   box.style.display = "flex";
   box.innerHTML = `
     <div>
-      ⚠️ <strong>تنبيه إتمام 4 حصص:</strong> التلاميذ التالون أتموا الدورة (4 حصص) ولم يسددوا كامل المستحقات:
+      <strong>تنبيه إتمام 4 حصص:</strong> التلاميذ التالون أتموا الدورة (4 حصص) ولم يسددوا كامل المستحقات:
       <strong>${alerted.map(s => escapeHtml(s.name)).join("، ")}</strong>.
     </div>
   `;
@@ -1295,13 +1315,13 @@ function renderLastCodeBanner() {
   box.style.display = "flex";
   box.innerHTML = `
     <div>
-      ✅ تم تسجيل التلميذ <strong>${escapeHtml(st.name)}</strong> — كود الدخول الخاص به:
+      تم تسجيل التلميذ <strong>${escapeHtml(st.name)}</strong> — كود الدخول الخاص به:
       <span class="code-badge">${escapeHtml(st.code)}</span>
     </div>
     <div style="display:flex; gap:6px; flex-wrap:wrap;">
-      <button class="btn btn-soft btn-sm" onclick="copyText('${escapeJs(st.code)}')">📋 نسخ الكود</button>
-      <button class="btn btn-emerald btn-sm" onclick="sendWhatsAppReminder('${st.id}')">💬 إرسال عبر واتساب</button>
-      <button class="btn btn-primary btn-sm" onclick="previewStudentAccount('${st.code}')">👁️ معاينة حسابه</button>
+      <button type="button" class="btn btn-soft btn-sm" onclick="copyText('${escapeJs(st.code)}')">نسخ الكود</button>
+      <button type="button" class="btn btn-emerald btn-sm" onclick="sendWhatsAppReminder('${st.id}')">إرسال عبر واتساب</button>
+      <button type="button" class="btn btn-primary btn-sm" onclick="previewStudentAccount('${escapeJs(st.code)}')">معاينة حسابه</button>
     </div>
   `;
 }
@@ -1344,7 +1364,7 @@ function renderStudentsTable() {
 
     const sessionBtns = [0, 1, 2, 3].map(i => {
       const stVal = (s.sessions && s.sessions[i]) || "NONE";
-      const sym = stVal === "PRESENT" ? "✔" : stVal === "ABSENT" ? "✖" : stVal === "EXCUSED" ? "↻" : (i + 1);
+      const sym = stVal === "PRESENT" ? "ح" : stVal === "ABSENT" ? "غ" : stVal === "EXCUSED" ? "م" : (i + 1);
       const cls = stVal === "PRESENT" ? "present" : stVal === "ABSENT" ? "absent" : stVal === "EXCUSED" ? "excused" : "";
       return `<button type="button" class="sess-btn ${cls}" title="الحصة ${i + 1}" onclick="cycleSession('${s.id}', ${i})">${sym}</button>`;
     }).join(" ");
@@ -1358,7 +1378,7 @@ function renderStudentsTable() {
         </td>
         <td>
           <span class="code-badge">${escapeHtml(s.code)}</span>
-          <button class="btn btn-soft btn-sm" style="padding:2px 6px;" onclick="previewStudentAccount('${escapeJs(s.code)}')" title="معاينة حساب التلميذ">👁️</button>
+          <button type="button" class="btn btn-soft btn-sm" style="padding:2px 7px;" onclick="previewStudentAccount('${escapeJs(s.code)}')">معاينة</button>
         </td>
         <td><span class="tag">${escapeHtml(s.levelRating || "جيد")}</span></td>
         <td><div style="display:flex; gap:4px;">${sessionBtns}</div></td>
@@ -1367,18 +1387,18 @@ function renderStudentsTable() {
           <div style="font-size:11.5px; color:var(--muted); margin-top:3px;">
             ${paid.toLocaleString()} / ${fee.toLocaleString()} د.ج
           </div>
-          <button class="btn btn-soft btn-sm" style="margin-top:4px; padding:2px 7px; font-size:11px;" onclick="quickTogglePaid('${s.id}')">
+          <button type="button" class="btn btn-soft btn-sm" style="margin-top:4px; padding:2px 7px; font-size:11px;" onclick="quickTogglePaid('${s.id}')">
             ${rem > 0 ? "تسديد كامل" : "تعديل الدفع"}
           </button>
         </td>
         <td>
           <div style="font-size:12px;">${escapeHtml(s.parentPhone || "—")}</div>
-          ${s.parentPhone ? `<button class="btn btn-emerald btn-sm" style="margin-top:4px; padding:2px 7px; font-size:11px;" onclick="sendWhatsAppReminder('${s.id}')">واتساب</button>` : ""}
+          ${s.parentPhone ? `<button type="button" class="btn btn-emerald btn-sm" style="margin-top:4px; padding:2px 7px; font-size:11px;" onclick="sendWhatsAppReminder('${s.id}')">واتساب</button>` : ""}
         </td>
         <td class="no-print">
           <div style="display:flex; gap:4px; flex-wrap:wrap;">
-            <button class="btn btn-soft btn-sm" onclick="openStudentModal('${s.id}')">تعديل</button>
-            <button class="btn btn-danger btn-sm" onclick="deleteStudent('${s.id}')">حذف</button>
+            <button type="button" class="btn btn-soft btn-sm" onclick="openStudentModal('${s.id}')">تعديل</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="deleteStudent('${s.id}')">حذف</button>
           </div>
         </td>
       </tr>
@@ -1409,8 +1429,7 @@ function quickTogglePaid(studentId) {
   } else {
     const val = prompt(`أدخل المبلغ المدفوع للتلميذ ${st.name} (المستحق: ${fee} د.ج):`, st.paid);
     if (val === null) return;
-    const num = Math.max(0, Number(val) || 0);
-    st.paid = num;
+    st.paid = Math.max(0, Number(val) || 0);
     showToast("تم تحديث المبلغ المدفوع");
   }
   saveState();
@@ -1427,7 +1446,7 @@ function startNewCycle() {
     `بدء دورة جديدة (4 حصص) للفوج "${g.name}"؟
 
 سيتم تصفير حصص الحضور (1–4) وتحديث الاشتراك إلى ${g.fee} د.ج.
-اضغط (موافق) لترحيل الباقي غير المسدد من الدورة السابقة، أو (إلغاء/تجاهل عبر التعديل) لتصفير المدفوع.`
+اضغط (موافق) لترحيل الباقي غير المسدد من الدورة السابقة، أو (إلغاء) لتصفير المدفوع.`
   );
   state.students.forEach(s => {
     if (s.groupId === g.id) {
@@ -1631,22 +1650,21 @@ function renderGroupsCards() {
             <strong>${escapeHtml(g.name)}</strong>
             ${g.year === "3AS" ? `<span class="bac-tag">BAC</span>` : `<span class="tag">${g.year}</span>`}
           </div>
-          <div style="font-size:12.5px; color:var(--muted); margin-top:4px;">${g.year} • ${escapeHtml(g.stream)}</div>
-          <div style="font-size:12px; margin-top:8px;">🕒 ${escapeHtml(g.schedule || "غير محدد")}</div>
-          <div style="font-size:12px;">📍 ${escapeHtml(g.room || "غير محدد")}</div>
-          <div style="font-size:12px; margin-top:6px;">👥 التلاميذ: <strong>${count}</strong> • 💰 الدورة: <strong>${Number(g.fee).toLocaleString()} د.ج</strong></div>
-          <div style="font-size:12px; color:var(--emerald); margin-top:4px;">📘 إنجاز المحاور: ${pct}% (${doneTopics}/${totalTopics})</div>
+          <div style="font-size:12.5px; color:var(--muted); margin-top:4px;">${g.year} &bull; ${escapeHtml(g.stream)}</div>
+          <div style="font-size:12px; margin-top:8px;">التوقيت: ${escapeHtml(g.schedule || "غير محدد")}</div>
+          <div style="font-size:12px;">القاعة: ${escapeHtml(g.room || "غير محدد")}</div>
+          <div style="font-size:12px; margin-top:6px;">التلاميذ: <strong>${count}</strong> &bull; الدورة: <strong>${Number(g.fee).toLocaleString()} د.ج</strong></div>
+          <div style="font-size:12px; color:var(--emerald); margin-top:4px;">إنجاز المحاور: ${pct}% (${doneTopics}/${totalTopics})</div>
         </div>
         <div style="display:flex; gap:6px; margin-top:8px;">
-          <button class="btn btn-primary btn-sm" onclick="selectGroup('${g.id}'); switchTab('students');">إدارة التلاميذ</button>
-          <button class="btn btn-soft btn-sm" onclick="openGroupModal('${g.id}')">تعديل</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="selectGroup('${g.id}'); switchTab('students');">إدارة التلاميذ</button>
+          <button type="button" class="btn btn-soft btn-sm" onclick="openGroupModal('${g.id}')">تعديل</button>
         </div>
       </div>
     `;
   }).join("");
 }
 
-/* SERIES & SYLLABUS */
 function populateSeriesFilters() {
   const gSel = document.getElementById("seriesGroupFilter");
   const curG = gSel.value;
@@ -1698,11 +1716,11 @@ function handleSeriesFileSelect(e) {
   }
   const kb = Math.round(file.size / 1024);
   if (file.size > 700 * 1024) {
-    notice.innerHTML = `<span style="color:var(--crimson); font-weight:700;">⚠️ حجم الملف (${kb} KB) كبير نسبياً — قد يبطئ التحميل أو يتجاوز حدود قاعدة البيانات. يُنصح برفعه على Google Drive ووضع الرابط بالأسفل.</span>`;
+    notice.innerHTML = `<span style="color:var(--crimson); font-weight:700;">حجم الملف (${kb} KB) كبير نسبياً — يُنصح برفعه على Google Drive ووضع الرابط بالأسفل.</span>`;
   } else if (file.size > 350 * 1024) {
-    notice.innerHTML = `<span style="color:var(--amber); font-weight:700;">ℹ️ حجم الملف (${kb} KB) متوسط — مناسب للرفع المباشر، أو استخدم Google Drive للملفات الأطول.</span>`;
+    notice.innerHTML = `<span style="color:var(--amber); font-weight:700;">حجم الملف (${kb} KB) متوسط — مناسب للرفع المباشر أو عبر Google Drive.</span>`;
   } else {
-    notice.innerHTML = `<span style="color:var(--emerald); font-weight:700;">✓ حجم الملف (${kb} KB) ممتاز وسريع التحميل.</span>`;
+    notice.innerHTML = `<span style="color:var(--emerald); font-weight:700;">حجم الملف (${kb} KB) مناسب وسريع التحميل.</span>`;
   }
 
   const reader = new FileReader();
@@ -1781,17 +1799,17 @@ function renderSeriesList() {
           <h4 style="margin:8px 0 4px; font-size:15px; color:var(--navy-dark);">${escapeHtml(s.title)}</h4>
           ${s.notes ? `<p style="margin:0 0 8px; font-size:12.5px; color:var(--muted);">${escapeHtml(s.notes)}</p>` : ""}
           <div style="font-size:12px; color:var(--muted);">
-            📅 تاريخ النشر: ${s.createdAt}
-            ${s.dueDate ? ` • ⏳ آخر أجل: <strong>${s.dueDate}</strong>` : ""}
+            تاريخ النشر: ${s.createdAt}
+            ${s.dueDate ? ` &bull; آخر أجل: <strong>${s.dueDate}</strong>` : ""}
           </div>
           <div style="font-size:12px; color:var(--emerald); margin-top:5px;">
-            ✓ أنجزها ${doneByCount} من ${totalInGrp} تلميذ في الفوج
+            أنجزها ${doneByCount} من ${totalInGrp} تلميذ في الفوج
           </div>
         </div>
         <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">
-          ${s.fileData ? `<a class="btn btn-primary btn-sm" href="${s.fileData}" download="${escapeHtml(s.fileName || "silsila")}">⬇️ تحميل (${escapeHtml(s.fileName || "ملف")})</a>` : ""}
-          ${s.url ? `<a class="btn btn-emerald btn-sm" href="${escapeHtml(s.url)}" target="_blank" rel="noopener">🔗 فتح الرابط</a>` : ""}
-          <button class="btn btn-danger btn-sm" onclick="deleteSeries('${s.id}')">حذف</button>
+          ${s.fileData ? `<a class="btn btn-primary btn-sm" href="${s.fileData}" download="${escapeHtml(s.fileName || "silsila")}">تحميل (${escapeHtml(s.fileName || "ملف")})</a>` : ""}
+          ${s.url ? `<a class="btn btn-emerald btn-sm" href="${escapeHtml(s.url)}" target="_blank" rel="noopener">فتح الرابط</a>` : ""}
+          <button type="button" class="btn btn-danger btn-sm" onclick="deleteSeries('${s.id}')">حذف</button>
         </div>
       </div>
     `;
@@ -1848,8 +1866,8 @@ function renderRollCall() {
   document.getElementById("rollcallBody").innerHTML = list.map((s, idx) => {
     const cells = [0, 1, 2, 3].map(i => {
       const v = (s.sessions && s.sessions[i]) || "NONE";
-      const lbl = v === "PRESENT" ? "✔" : v === "ABSENT" ? "✖" : v === "EXCUSED" ? "↻" : "—";
-      return `<td style="text-align:center; font-weight:800;">${lbl}</td>`;
+      const lbl = v === "PRESENT" ? "حاضر" : v === "ABSENT" ? "غائب" : v === "EXCUSED" ? "مبرر" : "—";
+      return `<td style="text-align:center; font-weight:700;">${lbl}</td>`;
     }).join("");
     return `
       <tr>
@@ -1865,7 +1883,6 @@ function renderRollCall() {
   }).join("") || `<tr><td colspan="10" style="text-align:center; padding:20px;">لا يوجد تلاميذ في هذا الفوج.</td></tr>`;
 }
 
-/* STUDENT PORTAL */
 function renderDemoCodes() {
   const box = document.getElementById("demoCodesButtons");
   box.innerHTML = state.students.slice(0, 6).map(s =>
@@ -1876,7 +1893,7 @@ function renderDemoCodes() {
 function previewStudentAccount(code) {
   document.getElementById("teacherView").style.display = "none";
   document.getElementById("studentPortalView").style.display = "block";
-  document.getElementById("toggleModeBtn").textContent = "👨‍🏫 وضع الأستاذ";
+  document.getElementById("toggleModeBtn").innerHTML = "وضع الأستاذ";
   document.getElementById("studentCodeInput").value = code;
   loginStudentByCode();
 }
@@ -1914,9 +1931,9 @@ function renderStudentDashboard() {
   const newUncompletedCount = groupSeries.filter(sr => !completedIds.includes(sr.id)).length;
 
   const sessionLabels = {
-    PRESENT: { text: "حاضر ✔", cls: "pay-paid" },
-    ABSENT: { text: "غائب ✖", cls: "pay-unpaid" },
-    EXCUSED: { text: "مبرر ↻", cls: "pay-partial" },
+    PRESENT: { text: "حاضر", cls: "pay-paid" },
+    ABSENT: { text: "غائب", cls: "pay-unpaid" },
+    EXCUSED: { text: "مبرر", cls: "pay-partial" },
     NONE: { text: "لم تُجرَ بعد", cls: "tag" }
   };
 
@@ -1940,7 +1957,7 @@ function renderStudentDashboard() {
           <div style="display:flex; justify-content:space-between; gap:6px; flex-wrap:wrap;">
             <span class="tag">${escapeHtml(sr.topic || "سلسلة")}</span>
             ${isDone
-              ? `<span class="tag tag-done">✓ منجزة</span>`
+              ? `<span class="tag tag-done">منجزة</span>`
               : isOverdue
                 ? `<span class="tag tag-due">انتهى الأجل</span>`
                 : `<span class="tag tag-new">جديدة</span>`}
@@ -1948,15 +1965,15 @@ function renderStudentDashboard() {
           <h4 style="margin:8px 0 4px; font-size:15px;">${escapeHtml(sr.title)}</h4>
           ${sr.notes ? `<p style="margin:0 0 6px; font-size:12.5px; color:var(--muted);">${escapeHtml(sr.notes)}</p>` : ""}
           <div style="font-size:12px; color:var(--muted);">
-            📅 نُشرت: ${sr.createdAt}
-            ${sr.dueDate ? ` • ⏳ آخر أجل: <strong>${sr.dueDate}</strong>` : ""}
+            نُشرت: ${sr.createdAt}
+            ${sr.dueDate ? ` &bull; آخر أجل: <strong>${sr.dueDate}</strong>` : ""}
           </div>
         </div>
         <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">
-          ${sr.fileData ? `<a class="btn btn-primary btn-sm" href="${sr.fileData}" download="${escapeHtml(sr.fileName || "silsila")}">⬇️ تحميل الملف</a>` : ""}
-          ${sr.url ? `<a class="btn btn-emerald btn-sm" href="${escapeHtml(sr.url)}" target="_blank" rel="noopener">🔗 فتح السلسلة</a>` : ""}
-          <button class="btn ${isDone ? "btn-soft" : "btn-emerald"} btn-sm" onclick="toggleStudentCompletedSeries('${st.id}', '${sr.id}')">
-            ${isDone ? "إلغاء علامة الإنجاز" : "✓ تحديد كمنجزة من طرفي"}
+          ${sr.fileData ? `<a class="btn btn-primary btn-sm" href="${sr.fileData}" download="${escapeHtml(sr.fileName || "silsila")}">تحميل الملف</a>` : ""}
+          ${sr.url ? `<a class="btn btn-emerald btn-sm" href="${escapeHtml(sr.url)}" target="_blank" rel="noopener">فتح السلسلة</a>` : ""}
+          <button type="button" class="btn ${isDone ? "btn-soft" : "btn-emerald"} btn-sm" onclick="toggleStudentCompletedSeries('${st.id}', '${sr.id}')">
+            ${isDone ? "إلغاء علامة الإنجاز" : "تحديد كمنجزة من طرفي"}
           </button>
         </div>
       </div>
@@ -1969,21 +1986,21 @@ function renderStudentDashboard() {
         <div style="font-size:12px; opacity:0.85;">مرحباً بك في حسابك الشخصي</div>
         <h3 style="margin:2px 0; font-size:20px;">${escapeHtml(st.name)}</h3>
         <div style="font-size:13px; color:#dce7f7;">
-          ${grp ? `${escapeHtml(grp.name)} (${grp.year} — ${escapeHtml(grp.stream)})` : ""} •
+          ${grp ? `${escapeHtml(grp.name)} (${grp.year} — ${escapeHtml(grp.stream)})` : ""} &bull;
           ${escapeHtml(st.school || "")}
         </div>
       </div>
       <div style="text-align:left;">
         <span class="code-badge" style="background:#fff; color:var(--navy-dark);">${escapeHtml(st.code)}</span>
         <div style="margin-top:8px;">
-          <button class="btn btn-ghost btn-sm" onclick="logoutStudent()">خروج من الحساب</button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="logoutStudent()">خروج من الحساب</button>
         </div>
       </div>
     </div>
 
     ${newUncompletedCount > 0 ? `
       <div class="alert alert-info">
-        🔔 لديك <strong>${newUncompletedCount}</strong> سلسلة/واجب غير منجز في فوجك (${escapeHtml(grp ? grp.name : "")}).
+        لديك <strong>${newUncompletedCount}</strong> سلسلة/واجب غير منجز في فوجك (${escapeHtml(grp ? grp.name : "")}).
       </div>
     ` : ""}
 
@@ -2003,17 +2020,17 @@ function renderStudentDashboard() {
     </div>
 
     <div class="panel" style="margin-top:0; margin-bottom:18px;">
-      <h3 class="panel-title" style="margin-bottom:8px;">📌 حصصي وحضوري في الدورة الحالية</h3>
+      <h3 class="panel-title" style="margin-bottom:8px;">حصصي وحضوري في الدورة الحالية</h3>
       <div style="font-size:12.5px; color:var(--muted);">
-        🕒 التوقيت: <strong>${escapeHtml((grp && grp.schedule) || "—")}</strong> •
-        📍 المكان: <strong>${escapeHtml((grp && grp.room) || "—")}</strong>
+        التوقيت: <strong>${escapeHtml((grp && grp.schedule) || "—")}</strong> &bull;
+        القاعة: <strong>${escapeHtml((grp && grp.room) || "—")}</strong>
       </div>
       <div class="session-cards">${sessionsHtml}</div>
-      ${st.notes ? `<div class="alert alert-info" style="margin-top:12px; margin-bottom:0;">💬 ملاحظة الأستاذ: ${escapeHtml(st.notes)}</div>` : ""}
+      ${st.notes ? `<div class="alert alert-info" style="margin-top:12px; margin-bottom:0;">ملاحظة الأستاذ: ${escapeHtml(st.notes)}</div>` : ""}
     </div>
 
     <div class="panel" style="margin-top:0;">
-      <h3 class="panel-title" style="margin-bottom:12px;">📄 سلاسل وملخصات فوجي (${escapeHtml((grp && grp.name) || "")})</h3>
+      <h3 class="panel-title" style="margin-bottom:12px;">سلاسل وملخصات فوجي (${escapeHtml((grp && grp.name) || "")})</h3>
       <div class="cards-grid">${seriesHtml}</div>
     </div>
   `;
@@ -2034,7 +2051,6 @@ function toggleStudentCompletedSeries(studentId, seriesId) {
   syncToCloudIfConfigured();
 }
 
-/* WHATSAPP & UTILS */
 function sendWhatsAppReminder(studentId) {
   const st = state.students.find(s => s.id === studentId);
   if (!st) return;
@@ -2078,7 +2094,7 @@ function importBackupJSON(e) {
   reader.onload = () => {
     try {
       const parsed = JSON.parse(reader.result);
-      state = { ...structuredClone(DEFAULT_DATA), ...parsed };
+      state = { ...cloneDefaults(), ...parsed };
       saveState();
       renderAll();
       showToast("تم استيراد النسخة الاحتياطية بنجاح");
@@ -2111,7 +2127,6 @@ function exportExcelCSV() {
   showToast("تم تصدير جدول التلاميذ بصيغة Excel/CSV");
 }
 
-/* CLOUD CONFIG MODAL */
 function openCloudModal() {
   const c = state.cloud || {};
   document.getElementById("teacherPinInput").value = state.teacherPin || "";
@@ -2139,7 +2154,7 @@ function saveCloudSettings(e) {
   updateSyncBadge();
   closeModal("cloudModal");
   showToast("تم حفظ إعدادات الحماية والسحابة");
-  syncToCloudIfConfigured();
+  pullFromCloudIfConfigured();
 }
 
 function clearCloudConfig() {
@@ -2162,13 +2177,24 @@ function updateSyncBadge() {
   }
 }
 
-function syncToCloudIfConfigured() {
+function getFirestoreDocUrl() {
   const c = state.cloud || {};
-  if (!c.projectId || !c.apiKey) return;
-  const docUrl = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(c.projectId)}/databases/(default)/documents/dadache_math_platform/main?key=${encodeURIComponent(c.apiKey)}`;
+  if (!c.projectId || !c.apiKey) return "";
+  return `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(c.projectId)}/databases/(default)/documents/dadache_math_platform/main?key=${encodeURIComponent(c.apiKey)}`;
+}
+
+function syncToCloudIfConfigured() {
+  const docUrl = getFirestoreDocUrl();
+  if (!docUrl) return;
   const cleanPayload = {
     fields: {
-      payloadJson: { stringValue: JSON.stringify({ groups: state.groups, students: state.students, series: state.series.map(s => ({ ...s, fileData: "" })) }) },
+      payloadJson: {
+        stringValue: JSON.stringify({
+          groups: state.groups,
+          students: state.students,
+          series: state.series.map(s => ({ ...s, fileData: "" }))
+        })
+      },
       updatedAt: { stringValue: new Date().toISOString() }
     }
   };
@@ -2177,6 +2203,30 @@ function syncToCloudIfConfigured() {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(cleanPayload)
   }).catch(() => {});
+}
+
+function pullFromCloudIfConfigured() {
+  const docUrl = getFirestoreDocUrl();
+  if (!docUrl) return;
+  fetch(docUrl)
+    .then(r => r.ok ? r.json() : null)
+    .then(data => {
+      const rawJson = data && data.fields && data.fields.payloadJson && data.fields.payloadJson.stringValue;
+      if (!rawJson) return;
+      const remote = JSON.parse(rawJson);
+      if (Array.isArray(remote.groups) && remote.groups.length) state.groups = remote.groups;
+      if (Array.isArray(remote.students)) state.students = remote.students;
+      if (Array.isArray(remote.series)) {
+        state.series = remote.series.map(rs => {
+          const localMatch = state.series.find(ls => ls.id === rs.id);
+          return { ...rs, fileData: rs.fileData || (localMatch ? localMatch.fileData : "") };
+        });
+      }
+      saveState();
+      renderAll();
+      if (currentLoggedStudentId) renderStudentDashboard();
+    })
+    .catch(() => {});
 }
 
 function closeModal(id) {
@@ -2206,6 +2256,7 @@ function renderAll() {
 }
 
 renderAll();
+pullFromCloudIfConfigured();
 </script>
 </body>
 </html>
